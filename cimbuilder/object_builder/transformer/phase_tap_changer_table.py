@@ -1,6 +1,3 @@
-# EL_BAL.PhaseTapChangerTable(Point) pending profile rebuild, drop this import once it lands
-from __future__ import annotations
-
 import cimprofiles.cim18.cim18v17.electrical_balanced as EL_BAL
 from cimtables import graph_write
 from cimtables.units import Qty

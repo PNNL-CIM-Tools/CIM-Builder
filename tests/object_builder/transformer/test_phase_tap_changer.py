@@ -10,16 +10,6 @@ from cimbuilder.object_builder.transformer import (
     PowerTransformerBuilder,
 )
 
-# Remove once cim18v17 is rebuilt with the PhaseTapChanger subclasses in connectivity_unbalanced
-# and steady_state_hypothesis, and their own fields plus PhaseTapChangerTable(Point) in
-# electrical_balanced. strict: these XPASS (and fail) as soon as the profile lands.
-PROFILE_PENDING = pytest.mark.xfail(
-    raises=ValueError,
-    strict=True,
-    reason="PhaseTapChanger subclasses missing from CN/SSH and their fields from EL_BAL",
-)
-
-
 @pytest.fixture
 def end(network, container, base_voltage):
     """End 1 of a 12.47 kV phase-shifting transformer."""
@@ -42,7 +32,6 @@ def test_add_regulating_control(network, container, end):
     assert float(tap_changer.neutralU.to("kV")) == pytest.approx(12.47)
 
 
-@PROFILE_PENDING
 @pytest.mark.parametrize(
     "builder_class, electrical, expected",
     [
@@ -79,7 +68,6 @@ def test_phase_tap_changer(network, container, end, builder_class, electrical, e
         assert float(stored.to(unit) if unit else stored) == pytest.approx(value)
 
 
-@PROFILE_PENDING
 def test_phase_tap_changer_tabular(network, container, end):
     table_builder = PhaseTapChangerTableBuilder(network=network, container=container)
     table = table_builder.create(mRID="pst_table")
