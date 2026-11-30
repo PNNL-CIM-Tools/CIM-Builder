@@ -408,6 +408,7 @@ name = "cim-builder"
 version = "0.1.1"
 source = { editable = "." }
 dependencies = [
+    { name = "cim-graph" },
     { name = "cim-profiles" },
     { name = "cim-tables" },
     { name = "pyarrow", version = "25.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
@@ -434,7 +435,8 @@ docs = [
 
 [package.metadata]
 requires-dist = [
-    { name = "cim-profiles", specifier = ">=0.2.0a6,<0.3.0" },
+    { name = "cim-graph", specifier = ">=0.6.1a1,<0.7" },
+    { name = "cim-profiles", specifier = ">=0.2.0a15,<0.3.0" },
     { name = "cim-tables", specifier = ">=0.1.1a1" },
     { name = "pyarrow", specifier = ">=18" },
 ]
@@ -468,16 +470,16 @@ wheels = [
 
 [[package]]
 name = "cim-profiles"
-version = "0.2.0a6"
+version = "0.2.0a15"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pint", version = "0.24.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "pint", version = "0.25.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
     { name = "pint", version = "0.26.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/01/6a/9b4e9e30ff0ee684b76332d61fab2fc4e9cba727421e052c7274adee62de/cim_profiles-0.2.0a6.tar.gz", hash = "sha256:075e2544d4b4312fc5ec0a9d0c42240d7641073d0e070e01261168d3bd67bc3d", size = 3408187, upload-time = "2026-11-20T23:15:30.103Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5f/66/7204ddc47adea23ebd372c688965b1dce7c43fa8a77f041054d48dddd6d0/cim_profiles-0.2.0a15.tar.gz", hash = "sha256:746813e9e8bead615b0a445cfa2a6144a636e7b97b1b7cef1a319842d79c8ebf", size = 3378031, upload-time = "2026-11-30T00:27:51.832Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9b/b7/53c0fc324293c5a1ea3bcd77c8f2ab8a2f97fa90627ba42e2968475c6498/cim_profiles-0.2.0a6-py3-none-any.whl", hash = "sha256:2e2a54ebcff71e4b481f31ab0010707e1a7e25d06ded637701a71be5fe38daea", size = 3523392, upload-time = "2026-11-20T23:15:28.096Z" },
+    { url = "https://files.pythonhosted.org/packages/9e/12/73d6cb7bf831364c4079982d6171b38cc0c49c9bcc578f5df0dd0f111601/cim_profiles-0.2.0a15-py3-none-any.whl", hash = "sha256:dec68bb4ab9e444855ea1291ba41f5d609362b83b71bd39bd663f56585a01c82", size = 3505788, upload-time = "2026-11-30T00:27:50.049Z" },
 ]
 
 [[package]]

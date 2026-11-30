@@ -28,7 +28,12 @@ def ends(builder, regulator, base_voltage):
     ends = {}
     for endNumber, node in nodes.items():
         _, _, end = builder.add_auto_transformer_end(
-            regulator, node=node, endNumber=endNumber, phase="AN", BaseVoltage=base_voltage.mRID
+            regulator,
+            node=node,
+            endNumber=endNumber,
+            phase="AN",
+            BaseVoltage=base_voltage.mRID,
+            grounded=True,
         )
         builder.add_electrical(end, baseU=Qty(7.62, "kV"), ratedS=Qty(762, "kVA"))
         ends[endNumber] = end
@@ -64,6 +69,7 @@ def test_add_auto_transformer_end(network, regulator, ends, base_voltage):
     assert end2.AutoTransformer is regulator
     assert end2.BaseVoltage is base_voltage
     assert end2.phase == network.cim.PhaseCode("AN")
+    assert end2.grounded is True
     assert float(end2.baseU.to("kV")) == pytest.approx(7.62)
     assert float(end2.ratedS.to("kVA")) == pytest.approx(762)
 
