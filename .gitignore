@@ -2,7 +2,7 @@
 /local/
 
 # XML written by the docs notebooks
-docs/03_substation_builder/output/
+docs/*/output/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

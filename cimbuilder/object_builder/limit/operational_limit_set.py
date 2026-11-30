@@ -30,6 +30,7 @@ class OperationalLimitSetBuilder(ObjectBuilder):
         acceptableDuration: float | Qty | None = None,
         isInfiniteDuration: bool | None = None,
         direction: str | None = None,
+        durationKind: str | None = None,
     ) -> LIM.OperationalLimitType:
         """
         Create types of limit (e.g. normal / alert / emergency)
@@ -39,6 +40,7 @@ class OperationalLimitSetBuilder(ObjectBuilder):
         * acceptableDuration: time in seconds until trip when exceeding limit, float in s or Qty('s')
         * isInfiniteDuration: true for normal / alert
         * direction: string, high|low|absoluteValue
+        * durationKind: string, normal|shortTerm|emergency
         """
         lim: LIM = self.cim  # type:ignore
         lim_type = lim.OperationalLimitType(
@@ -50,6 +52,9 @@ class OperationalLimitSetBuilder(ObjectBuilder):
             graph_write.set_attr(
                 lim_type, LIM, "direction", lim.OperationalLimitDirectionKind(direction)
             )
+        graph_write.set_attr(
+            lim_type, LIM, "durationKind", self._enum("LimitDurationKind", durationKind)
+        )
         graph_write.add_to_graph(self.network, lim_type)
         return lim_type
 

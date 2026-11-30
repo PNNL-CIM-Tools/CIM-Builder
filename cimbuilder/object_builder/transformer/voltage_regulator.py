@@ -63,6 +63,7 @@ class VoltageRegulatorBuilder(ObjectBuilder):
         endNumber: int,
         phase: str,
         BaseVoltage: mRID,
+        grounded: bool | None = None,
     ) -> tuple[CN.VoltageRegulator, CN.Terminal, CN.AutoTransformerEnd]:
         """
         Adds one end with its Terminal on the regulator (sequenceNumber = endNumber)
@@ -70,11 +71,13 @@ class VoltageRegulatorBuilder(ObjectBuilder):
         * endNumber: integer, 1 for the S (source) side, 2 for the L (load) side
         * phase: phase-code string of the end, also set on its Terminal (e.g. AN)
         * BaseVoltage: mRID string of the BaseVoltage
+        * grounded: boolean, the neutral of this end is grounded if true
         """
         cn: CN = self.cim  # type: ignore
         end = cn.AutoTransformerEnd(mRID=f"{regulator.mRID}_end{endNumber}")
         graph_write.set_attr(end, CN, "endNumber", endNumber)
         graph_write.set_attr(end, CN, "phase", cn.PhaseCode(phase))
+        graph_write.set_attr(end, CN, "grounded", grounded)
         graph_write.set_assc(end, CN, "AutoTransformer", regulator)
         graph_write.set_assc_from_mrid(
             network=self.network,

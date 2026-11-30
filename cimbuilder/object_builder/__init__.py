@@ -21,7 +21,7 @@ from cimbuilder.object_builder.generator import (
 from cimbuilder.object_builder.inverter import (
     BatteryInfoBuilder,
     BatteryUnitBuilder,
-    ChargingUnitBuilder,
+    ElectricalVehicleUnitBuilder,
     GenerationInverterInfoBuilder,
     InverterInfoBuilder,
     PhotoVoltaicUnitBuilder,
@@ -62,6 +62,9 @@ from cimbuilder.object_builder.load import (
 from cimbuilder.object_builder.protection import (
     UnderFrequencyProtectionFunctionBlockBuilder,
 )
+from cimbuilder.object_builder.schedule import (
+    EnergyConnectionScheduleBuilder,
+)
 from cimbuilder.object_builder.shunt import (
     LinearShuntCompensatorBuilder,
     LinearShuntCompensatorPhaseBuilder,
@@ -73,7 +76,7 @@ from cimbuilder.object_builder.switch import (
     AirBreakSwitchBuilder,
     BreakerBuilder,
     DisconnectorBuilder,
-    ElbowBuilder,
+    ElbowSwitchBuilder,
     FuseBuilder,
     GroundDisconnectorBuilder,
     HookstickSwitchBuilder,
@@ -129,7 +132,6 @@ __all__ = [
     "BreakerBuilder",
     "BusbarSectionBuilder",
     "CableInfoBuilder",
-    "ChargingUnitBuilder",
     "ConcentricNeutralCableInfoBuilder",
     "ConductingAssetInfoBuilder",
     "ConductorDistanceSpacingBuilder",
@@ -138,7 +140,9 @@ __all__ = [
     "CoolingInfoBuilder",
     "DisconnectorBuilder",
     "DiscreteBuilder",
-    "ElbowBuilder",
+    "ElectricalVehicleUnitBuilder",
+    "ElbowSwitchBuilder",
+    "EnergyConnectionScheduleBuilder",
     "EnergyConsumerBuilder",
     "EnergyConsumerPhaseBuilder",
     "EnergySourceBuilder",

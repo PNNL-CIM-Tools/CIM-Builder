@@ -1,28 +1,48 @@
 [project]
 name = "cim-builder"
-version = "0.0.1a0"
-description = "Simplified Dictionaries of CIM data"
+version = "0.2.0"
+description = "Build CIM power system models from scratch, from single components to full node-breaker substations"
 authors = [
     {name = "A. Anderson", email = "19935503+AAndersn@users.noreply.github.com"}
 ]
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = [
-    "cim-tables>=0.1.a0",
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+keywords = ["cim", "power-systems"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
 
-[project.optional-dependencies]
+dependencies = [
+    "cim-tables>=0.2.0,<0.3",
+    "cim-graph>=0.6.1,<0.7",
+    "cim-profiles>=0.2.0,<0.3",
+    "pyarrow>=18",
+]
+
+[dependency-groups]
 dev = [
     "pytest>=8.3.5",
     "pre-commit>=2.17.0",
     "graphviz>=0.19.1",
     "ipykernel>=6.27.1",
 ]
-
-[tool.uv.sources]
-cim-tables = { path = "/home/ande188/CIM-Tables", editable = true }
-cim-profiles = { path = "/home/ande188/CIM-Profiles", editable = true }
-cim-graph = { path = "/home/ande188/CIM-Graph", editable = true }
+# the GitHub Pages site (mkdocs.yml); mkdocs-jupyter's markdown_cell_processor needs Python 3.12+
+docs = [
+    "mkdocs-material>=9.7",
+    "mkdocs-jupyter>=0.27; python_version >= '3.12'",
+    "ipykernel>=6.29",
+    "nbconvert>=7.16",
+]
 
 [build-system]
 requires = ["hatchling"]

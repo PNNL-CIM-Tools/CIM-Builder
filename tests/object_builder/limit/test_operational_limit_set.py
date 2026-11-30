@@ -21,6 +21,15 @@ def test_add_limit_type_without_direction(network, container):
         isInfiniteDuration=True,
     )
     assert limit_type.isInfiniteDuration is True
+    assert limit_type.durationKind is None
+
+
+def test_add_limit_type_duration_kind_wrapped_in_enum(network, container):
+    builder = OperationalLimitSetBuilder(network=network, container=container)
+
+    lim_type = builder.add_limit_type(mRID="olt_emergency", durationKind="emergency")
+
+    assert lim_type.durationKind == network.cim.LimitDurationKind("emergency")
 
 
 @pytest.fixture
