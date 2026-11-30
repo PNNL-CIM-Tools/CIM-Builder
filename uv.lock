@@ -408,6 +408,7 @@ name = "cim-builder"
 version = "0.1.1"
 source = { editable = "." }
 dependencies = [
+    { name = "cim-graph" },
     { name = "cim-profiles" },
     { name = "cim-tables" },
     { name = "pyarrow", version = "25.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
@@ -434,6 +435,7 @@ docs = [
 
 [package.metadata]
 requires-dist = [
+    { name = "cim-graph", specifier = ">=0.6.1a1,<0.7" },
     { name = "cim-profiles", specifier = ">=0.2.0a15,<0.3.0" },
     { name = "cim-tables", specifier = ">=0.1.1a1" },
     { name = "pyarrow", specifier = ">=18" },

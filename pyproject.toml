@@ -1,7 +1,7 @@
 [project]
 name = "cim-builder"
 version = "0.1.1"
-description = "Simplified Dictionaries of CIM data"
+description = "Build CIM power system models from scratch, from single components to full node-breaker substations"
 authors = [
     {name = "A. Anderson", email = "19935503+AAndersn@users.noreply.github.com"}
 ]
@@ -9,6 +9,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "cim-tables>=0.1.1a1",
+    "cim-graph>=0.6.1a1,<0.7",
     "cim-profiles>=0.2.0a15,<0.3.0",
     "pyarrow>=18",
 ]
