@@ -435,9 +435,9 @@ docs = [
 
 [package.metadata]
 requires-dist = [
-    { name = "cim-graph", specifier = ">=0.6.1a1,<0.7" },
-    { name = "cim-profiles", specifier = ">=0.2.0a15,<0.3.0" },
-    { name = "cim-tables", specifier = ">=0.1.1a1" },
+    { name = "cim-graph", specifier = ">=0.6.1,<0.7" },
+    { name = "cim-profiles", specifier = ">=0.2.0,<0.3" },
+    { name = "cim-tables", specifier = ">=0.2.0,<0.3" },
     { name = "pyarrow", specifier = ">=18" },
 ]
 
@@ -457,43 +457,43 @@ docs = [
 
 [[package]]
 name = "cim-graph"
-version = "0.6.1a1"
+version = "0.6.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cim-profiles" },
     { name = "defusedxml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/85/d5/48aac0333fed02b0921f7dc7b60acab2e1d15a47221ebd873fe9617adcd0/cim_graph-0.6.1a1.tar.gz", hash = "sha256:0ec73ed080e0d9e7921b767f147977c7e860fb99dcda7e6e6d6ba4fc5f663014", size = 86846, upload-time = "2026-11-17T04:57:27.848Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/08/62/a95b62724ef51462eedab94dbc9c7f198b3dc1290fb1cc267085770ecde0/cim_graph-0.6.1.tar.gz", hash = "sha256:bc54f44d56d2e50cf5692be5e956f52eb3016455145acce5e33699c2b169c8bb", size = 107381, upload-time = "2026-11-30T01:17:36.095Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2f/6b/8dd3f45ad99f62e8a2167ec511be3eab399e1908e9aba7bf974ff7202366/cim_graph-0.6.1a1-py3-none-any.whl", hash = "sha256:ab0071c7e9b7a0d80f34350ed67c060ee7b1145b1a0752f5e9487d7bd7cea799", size = 124074, upload-time = "2026-11-17T04:57:26.744Z" },
+    { url = "https://files.pythonhosted.org/packages/ae/fb/9547a524640ebb7eead32a03bf4353226d2145815886044f3a9e4de8e593/cim_graph-0.6.1-py3-none-any.whl", hash = "sha256:541fdb722ef2f612e253d35c7b7aba5a84c88b56f26a3d539759dcef9d592659", size = 149237, upload-time = "2026-11-30T01:17:35.057Z" },
 ]
 
 [[package]]
 name = "cim-profiles"
-version = "0.2.0a15"
+version = "0.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pint", version = "0.24.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "pint", version = "0.25.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
     { name = "pint", version = "0.26.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/5f/66/7204ddc47adea23ebd372c688965b1dce7c43fa8a77f041054d48dddd6d0/cim_profiles-0.2.0a15.tar.gz", hash = "sha256:746813e9e8bead615b0a445cfa2a6144a636e7b97b1b7cef1a319842d79c8ebf", size = 3378031, upload-time = "2026-11-30T00:27:51.832Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0d/2c/ac8bcaa6e31141dfda4924bbef67ceadb01ae56fdb633c47848781f3f51e/cim_profiles-0.2.0.tar.gz", hash = "sha256:c469c8aded6463015b39c91712e1056a15bdb1abf7403093a3ddc6731ccecbd4", size = 3376810, upload-time = "2026-11-30T00:59:44.256Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9e/12/73d6cb7bf831364c4079982d6171b38cc0c49c9bcc578f5df0dd0f111601/cim_profiles-0.2.0a15-py3-none-any.whl", hash = "sha256:dec68bb4ab9e444855ea1291ba41f5d609362b83b71bd39bd663f56585a01c82", size = 3505788, upload-time = "2026-11-30T00:27:50.049Z" },
+    { url = "https://files.pythonhosted.org/packages/69/b0/ca034386a2d89ccd76fb6dd470d45ac8b0057504166af5dacec070846f46/cim_profiles-0.2.0-py3-none-any.whl", hash = "sha256:8f9732be21ee1edcf3c331d98d8b3c10452be51c62abea0de2b6b08bdb649e9c", size = 3505759, upload-time = "2026-11-30T00:59:42.671Z" },
 ]
 
 [[package]]
 name = "cim-tables"
-version = "0.1.1a1"
+version = "0.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cim-graph" },
     { name = "cim-profiles" },
     { name = "lark" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b8/ba/10e583dc84ff267e563a86e03dfb93bfd4257b881803fa87d4ec597e7e3d/cim_tables-0.1.1a1.tar.gz", hash = "sha256:837a4a42695aa89b2db1ea427ff6f9d08b69049edac03f6eec1d88300c6488d0", size = 95092, upload-time = "2026-11-20T19:56:48.904Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d3/23/30e6a9b7fb4aed09e78a8337ed5b9c2f4c28a3ffa40c7bba6f6aa06e7d85/cim_tables-0.2.0.tar.gz", hash = "sha256:3efbc9976d5bf5902afecc960baad12435aa8422f3e3d3a46e885d71171ec7f0", size = 125140, upload-time = "2026-11-30T01:29:36.976Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1b/2b/892696019c3e2416fb3fe0f35591f4e1188b4617da9d149b1701e3d4233e/cim_tables-0.1.1a1-py3-none-any.whl", hash = "sha256:75145ef0e8c0b46b5240570c08b52633f341a2209e43ad2446ec490cbe775203", size = 55834, upload-time = "2026-11-20T19:56:47.718Z" },
+    { url = "https://files.pythonhosted.org/packages/e8/48/5d2777b9e1df3279eeeec427d472fc2c4afc7681074c3d27b763b122286d/cim_tables-0.2.0-py3-none-any.whl", hash = "sha256:fcf6f03867338ac2c672ba0d5648bb7eeff912b57ded5d3040e63b028ddccb73", size = 56654, upload-time = "2026-11-30T01:29:35.497Z" },
 ]
 
 [[package]]

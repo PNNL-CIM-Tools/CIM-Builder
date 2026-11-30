@@ -21,15 +21,14 @@ CIM-Builder is a Python library (PNNL, Grid Atlas / MAPLE LEAF projects) for con
   process-wide CIM profile and model scope, so call it before creating any object), and `rehash_mrid`.
 - `core/` — small shared helpers (`sort_terminals`, `tap_steps`).
 
-Downstream, the CIMHub importers (`~/CIMHub`, e.g. `cimhub_gdm`) build models with `cimbuilder.network`,
+Downstream, the CIMHub importers (e.g. `cimhub_gdm`) build models with `cimbuilder.network`,
 `cimbuilder.object_builder` and `cimbuilder.object_builder.schedule`, so treat those as public API.
 
 ## Dependencies — sibling repos
 
-This package depends on three PNNL sibling repos, published to PyPI as pre-releases and pinned in
-`uv.lock` (there is no `[tool.uv.sources]`; CI and `release.yml` resolve with `--no-sources`). Their
-checkouts sit next to this repo (`/home/ande188/CIM-Tables`, `/home/ande188/CIM-Profiles`,
-`/home/ande188/CIM-Graph`):
+This package depends on three PNNL sibling repos, published to PyPI and pinned in `uv.lock` (there is
+no `[tool.uv.sources]`; CI and `release.yml` resolve with `--no-sources`). Their checkouts usually sit
+next to this repo (`../CIM-Tables`, `../CIM-Profiles`, `../CIM-Graph`):
 
 - **`cim-profiles`** (`cimprofiles`) — generated CIM18v17 profile submodules, each representing one *facet*
   of a CIM class's data (see "Profile parts" below).
@@ -42,7 +41,7 @@ checkouts sit next to this repo (`/home/ande188/CIM-Tables`, `/home/ande188/CIM-
 When something looks missing or oddly behaved in a builder (e.g. a `set_attr`/`set_assc_from_mrid`
 call), read the installed `cimtables` source (`.venv/lib/python3.*/site-packages/cimtables/`) rather than
 guessing. To try an unreleased change in a sibling repo, install its checkout editable into a scratch venv
-(`uv venv /tmp/x && uv pip install --python /tmp/x --prerelease allow -e . -e ~/CIM-Profiles pytest`)
+(`uv venv /tmp/x && uv pip install --python /tmp/x -e . -e ../CIM-Profiles pytest`)
 instead of editing `pyproject.toml` or `uv.lock`.
 
 ## Commands

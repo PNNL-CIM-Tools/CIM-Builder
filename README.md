@@ -1,16 +1,34 @@
 # CIM-Builder
 
-CIM-Builder is a Python library from Pacific Northwest National Laboratory, developed under the Grid Atlas
-and MAPLE LEAF projects, for building IEC CIM power system models from scratch. Other CIM tooling converts
-an existing source, such as an OpenDSS, PSS/E or GIS model; CIM-Builder writes the CIM objects directly,
-one call per piece of equipment or per substation. It can:
 
-1. create new node-breaker substations from API calls,
-2. insert existing CIM distribution feeders into those substations,
-3. add new equipment and measurements to an existing model, and
-4. insert aggregate feeder data into an existing CIM transmission model.
+![GitHub Tag](https://img.shields.io/github/v/tag/PNNL-CIM-Tools/CIM-Builder)
+![GitHub Release Date](https://img.shields.io/github/release-date-pre/PNNL-CIM-Tools/CIM-Builder)
+![Tests](https://img.shields.io/github/actions/workflow/status/PNNL-CIM-Tools/CIM-Builder/tests.yml?label=tests)
+![Release](https://img.shields.io/github/actions/workflow/status/PNNL-CIM-Tools/CIM-Builder/release.yml?label=release)
+![Libraries.io dependency status for GitHub repo](https://img.shields.io/librariesio/github/PNNL-CIM-Tools/CIM-Builder)
 
-Everything lands in a [cim-graph](https://pnnl-cim-tools.github.io/CIM-Graph/) model, ready to save as CIM
+![PyPI - Version](https://img.shields.io/pypi/v/cim-builder)
+![PyPI - Python Version](https://img.shields.io/pypi/pyversions/cim-builder)
+![PyPI - Downloads](https://img.shields.io/pypi/dm/cim-builder?label=pypi%20downloads)
+![PyPI - Format](https://img.shields.io/pypi/format/cim-builder)
+
+![GitHub Issues or Pull Requests](https://img.shields.io/github/issues/PNNL-CIM-Tools/CIM-Builder)
+![GitHub Issues or Pull Requests](https://img.shields.io/github/issues-pr/PNNL-CIM-Tools/CIM-Builder)
+![GitHub commit activity](https://img.shields.io/github/commit-activity/t/PNNL-CIM-Tools/CIM-Builder)
+![GitHub License](https://img.shields.io/github/license/PNNL-CIM-Tools/CIM-Builder)
+![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/PNNL-CIM-Tools/CIM-Builder/total?label=git%20downloads)
+
+CIM-Builder is a Python library from Pacific Northwest National Laboratory, for building IEC CIM power 
+system models from scratch. Other CIM tooling converts an existing source, such as an OpenDSS, PSS/E or GIS model;
+CIM-Builder writes the CIM objects directly, one call per piece of equipment or per substation. It can:
+
+1. create new objects with per-profile builders (`add_connectivity`, `add_electrical`, `add_ssh`, etc.)
+2. create new node-breaker substations from API calls,
+3. insert existing CIM distribution feeders into those substations,
+4. add new equipment and measurements to an existing model, and
+5. insert aggregate feeder data into an existing CIM transmission model.
+
+Everything lands in a [CIMantic Graphs](https://pnnl-cim-tools.github.io/CIM-Graph/) model, ready to save as CIM
 RDF/XML or JSON-LD.
 
 Documentation: https://pnnl-cim-tools.github.io/CIM-Builder/
@@ -20,13 +38,13 @@ Documentation: https://pnnl-cim-tools.github.io/CIM-Builder/
 CIM-Builder needs Python 3.10 or newer. It is installed as `cim-builder` and imported as `cimbuilder`:
 
 ```bash
-pip install --pre cim-builder
+pip install cim-builder
 ```
 
-`--pre` is needed while CIM-Builder's dependencies, [cim-tables](https://pnnl-cim-tools.github.io/CIM-Tables/),
+or, with [uv](https://docs.astral.sh/uv/), `uv add cim-builder`. It brings in its CIM dependencies,
+[cim-tables](https://pnnl-cim-tools.github.io/CIM-Tables/),
 [cim-graph](https://pnnl-cim-tools.github.io/CIM-Graph/) and
-[cim-profiles](https://github.com/PNNL-CIM-Tools/CIM-Profiles), are pre-releases. With
-[uv](https://docs.astral.sh/uv/): `uv add --prerelease allow cim-builder`.
+[cim-profiles](https://github.com/PNNL-CIM-Tools/CIM-Profiles).
 
 ## Example
 
