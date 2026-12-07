@@ -1,6 +1,6 @@
 [project]
 name = "cim-builder"
-version = "0.2.0"
+version = "0.2.1"
 description = "Build CIM power system models from scratch, from single components to full node-breaker substations"
 authors = [
     {name = "A. Anderson", email = "19935503+AAndersn@users.noreply.github.com"}

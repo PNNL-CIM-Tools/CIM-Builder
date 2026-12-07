@@ -17,6 +17,7 @@ class VoltageRegulatorBuilder(ObjectBuilder):
     * add_connectivity() - set the EquipmentContainer and ANSI construction type
     * add_auto_transformer_end() - create each end and its Terminal, end 1 is S (source), end 2 is L (load)
     * add_electrical() - add baseU / ratedS to each end
+    * add_mesh_impedance() - optional, impedance between end 1 and end 2
     * add_transformer_lug() - create the S, L and SL lugs
     * add_transformer_winding() - create the series winding across the lugs
     Build the RatioTapChanger on the regulated end and its TapChangerControl with
@@ -117,6 +118,44 @@ class VoltageRegulatorBuilder(ObjectBuilder):
         graph_write.set_attr(end, EL_UNBAL, "rground", rground)
         graph_write.set_attr(end, EL_UNBAL, "xground", xground)
         return end
+
+    def add_mesh_impedance(
+        self,
+        regulator: EL_UNBAL.VoltageRegulator,
+        *,
+        FromTransformerEnd: mRID,
+        ToTransformerEnd: mRID,
+        r: float | Qty | None = None,
+        x: float | Qty | None = None,
+    ) -> tuple[EL_UNBAL.VoltageRegulator, EL_UNBAL.TransformerMeshImpedance]:
+        """
+        Impedance between two ends of the regulator. Call add_electrical on the from end first
+        * FromTransformerEnd: mRID of the "from" AutoTransformerEnd, whose baseU / ratedS is the pu base
+        * ToTransformerEnd: mRID of the "to" AutoTransformerEnd
+        * r: resistance, float in ohm or Qty('ohm'|'pu'|'percent')
+        * x: reactance, float in ohm or Qty('ohm'|'pu'|'percent')
+        """
+        el_unbal: EL_UNBAL = self.cim  # type:ignore
+        ends = []
+        for end_mRID in (FromTransformerEnd, ToTransformerEnd):
+            end = graph_write.resolve(self.network, el_unbal.AutoTransformerEnd, end_mRID)
+            if end is None or end.AutoTransformer is not regulator:  # type:ignore
+                raise ValueError(
+                    f"{regulator.mRID!r}: mesh impedance end {end_mRID!r} is not an "
+                    f"AutoTransformerEnd of this regulator"
+                )
+            ends.append(end)
+        from_end, to_end = ends
+        mesh = el_unbal.TransformerMeshImpedance(
+            mRID=f"{regulator.mRID}_mesh_{from_end.endNumber}{to_end.endNumber}"  # type:ignore
+        )
+        graph_write.set_assc(mesh, EL_UNBAL, "FromTransformerEnd", from_end)
+        graph_write.set_assc(mesh, EL_UNBAL, "ToTransformerEnd", to_end)
+        # associations first: a pu/percent r or x converts against the from end's baseU/ratedS
+        graph_write.set_attr(mesh, EL_UNBAL, "r", r)
+        graph_write.set_attr(mesh, EL_UNBAL, "x", x)
+        graph_write.add_to_graph(self.network, mesh)
+        return regulator, mesh
 
     def add_transformer_lug(
         self,

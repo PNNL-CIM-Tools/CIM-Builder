@@ -82,6 +82,35 @@ def test_add_auto_transformer_end(network, regulator, ends, base_voltage):
     assert len(regulator.Terminals) == 2
 
 
+def test_add_mesh_impedance(builder, regulator, ends):
+    """Percent on end 1's baseU / ratedS: 7620² / 762000 = 76.2 ohm."""
+    _, mesh = builder.add_mesh_impedance(
+        regulator,
+        FromTransformerEnd=ends[1].mRID,
+        ToTransformerEnd=ends[2].mRID,
+        r=Qty(1, "percent"),
+        x=Qty(2, "percent"),
+    )
+    assert mesh.mRID == "vr_reg1a_mesh_12"
+    assert mesh.FromTransformerEnd is ends[1]
+    assert mesh.ToTransformerEnd is ends[2]
+    assert mesh in ends[1].FromMeshImpedance
+    assert mesh in ends[2].ToMeshImpedance
+    assert float(mesh.r.to("ohm")) == pytest.approx(0.762)
+    assert float(mesh.x.to("ohm")) == pytest.approx(1.524)
+
+
+def test_add_mesh_impedance_end_of_another_regulator(builder, regulator, ends, base_voltage):
+    other = builder.create(mRID="vr_reg1b")
+    _, _, other_end = builder.add_auto_transformer_end(
+        other, node="cn_reg1b_load", endNumber=2, phase="BN", BaseVoltage=base_voltage.mRID
+    )
+    with pytest.raises(ValueError, match="'vr_reg1b_end2' is not an AutoTransformerEnd of this regulator"):
+        builder.add_mesh_impedance(
+            regulator, FromTransformerEnd=ends[1].mRID, ToTransformerEnd=other_end.mRID
+        )
+
+
 def test_add_transformer_winding(regulator, ends, winding):
     assert winding.mRID == "vr_reg1a_wdg"
     assert regulator.AutoTransformerWinding is winding
